@@ -1,25 +1,20 @@
 <!doctype html>
 <html lang="es" data-bs-theme="dark">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111815">
   <title>Fret Trainer</title>
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
-    crossorigin="anonymous"
-  >
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="css/styles.css">
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-    crossorigin="anonymous"
-    defer
-  ></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"
+    defer></script>
   <script src="js/app.js" defer></script>
 </head>
+
 <body class="bg-body-tertiary">
   <main class="container app-shell py-4">
     <header class="d-flex justify-content-between align-items-center gap-3 mb-4">
@@ -95,13 +90,8 @@
 
           <div class="col-12">
             <label class="form-label">Nivel de entrada <span id="db">—</span></label>
-            <div
-              class="progress"
-              role="progressbar"
-              aria-label="Nivel de entrada"
-              aria-valuemin="0"
-              aria-valuemax="100"
-            >
+            <div class="progress" role="progressbar" aria-label="Nivel de entrada" aria-valuemin="0"
+              aria-valuemax="100">
               <div class="progress-bar bg-success" id="level"></div>
             </div>
             <div class="form-text" id="clip">Sin señal</div>
@@ -214,26 +204,16 @@
     <section class="accordion shadow-sm" id="aboutAccordion">
       <div class="accordion-item">
         <h2 class="accordion-header">
-          <button
-            class="accordion-button collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#aboutContent"
-            aria-expanded="false"
-            aria-controls="aboutContent"
-          >
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#aboutContent" aria-expanded="false" aria-controls="aboutContent">
             Cómo funciona y limitaciones
           </button>
         </h2>
-        <div
-          class="accordion-collapse collapse"
-          id="aboutContent"
-          data-bs-parent="#aboutAccordion"
-        >
+        <div class="accordion-collapse collapse" id="aboutContent" data-bs-parent="#aboutAccordion">
           <div class="accordion-body small">
-            Detector monofónico basado en YIN. Compara frecuencia fundamental con la nota
-            y octava esperadas (A4 = 440 Hz). La tolerancia es relativa a la frecuencia
-            teórica. En modo cualquier cuerda admite cualquier octava disponible en los
+            Compara frecuencia fundamental con la nota y octava esperadas (A4 = 440 Hz).
+            La tolerancia es relativa a la frecuencia teórica. En modo cualquier cuerda admite cualquier octava
+            disponible en los
             trastes 0–12. No puede distinguir posiciones que suenan a idéntica frecuencia.
             Evita acordes, ruido de fondo y distorsión intensa. Para una interfaz USB
             utiliza la entrada de instrumento (Hi-Z), señal limpia y selecciona el canal
@@ -247,4 +227,5 @@
     </section>
   </main>
 </body>
+
 </html>
