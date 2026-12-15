@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111815">
+  <title>Fret Trainer</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="css/styles.css">
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"
+    defer
+  ></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <main class="container app-shell py-4">
+    <header class="d-flex justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Fret Trainer</h1>
+        <p class="text-body-secondary mb-0">Entrena tu diapasón con sonido real</p>
+      </div>
+      <span class="badge rounded-pill text-bg-secondary" id="micTag">Audio apagado</span>
+    </header>
+
+    <section class="card shadow-sm mb-3">
+      <div class="card-body p-4">
+        <h2 class="h5 card-title mb-3">Configuración</h2>
+
+        <div class="row g-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="tuning">Afinación</label>
+            <select class="form-select" id="tuning">
+              <option value="E">E Standard</option>
+              <option value="D">D Standard</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="mode">Ejercicio</label>
+            <select class="form-select" id="mode">
+              <option value="string">Nota y cuerda</option>
+              <option value="any">Nota en cualquier cuerda</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="pool">Notas</label>
+            <select class="form-select" id="pool">
+              <option value="natural">Naturales</option>
+              <option value="all">Todas (cromáticas)</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="voice">Instrucciones habladas</label>
+            <select class="form-select" id="voice">
+              <option value="off">Desactivadas</option>
+              <option value="on">Activadas</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="device">Entrada de audio</label>
+            <div class="input-group">
+              <select class="form-select" id="device">
+                <option value="">Predeterminada del sistema</option>
+              </select>
+              <button class="btn btn-outline-secondary" id="scan" type="button">
+                Detectar entradas
+              </button>
+            </div>
+            <div class="form-text">
+              Conecta la interfaz USB antes de detectar entradas. El navegador puede
+              solicitar permiso para mostrar sus nombres.
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="channel">Canal de entrada</label>
+            <select class="form-select" id="channel">
+              <option value="0">Canal 1 / izquierdo</option>
+              <option value="1">Canal 2 / derecho</option>
+              <option value="mix">Mezcla de canales</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="sensitivity">Sensibilidad</label>
+            <select class="form-select" id="sensitivity">
+              <option value=".003">Alta</option>
+              <option value=".009" selected>Normal</option>
+              <option value=".025">Baja</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Nivel de entrada <span id="db">—</span></label>
+            <div
+              class="progress"
+              role="progressbar"
+              aria-label="Nivel de entrada"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="progress-bar bg-success" id="level"></div>
+            </div>
+            <div class="form-text" id="clip">Sin señal</div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="tol">
+              Tolerancia: <strong id="tolVal">±30 cents</strong>
+            </label>
+            <input class="form-range" id="tol" type="range" min="10" max="40" step="5" value="30">
+          </div>
+
+          <div class="col-12">
+            <button class="btn btn-success btn-lg w-100" id="start" type="button">
+              Activar audio y comenzar
+            </button>
+            <div class="form-text mt-2" id="micinfo" aria-live="polite">
+              Procesamiento local. No se guarda ni se envía audio.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm text-center mb-3">
+      <div class="card-body p-4">
+        <div class="text-body-secondary small fw-semibold">TOCA LA NOTA</div>
+        <div class="target" id="target">A</div>
+        <div class="lead mb-3" id="prompt">La · 4ª cuerda</div>
+
+        <div class="alert alert-secondary mb-3" id="status" role="status" aria-live="polite">
+          Activa la entrada de audio para practicar.
+        </div>
+
+        <div class="row g-2 my-3">
+          <div class="col">
+            <small class="text-body-secondary">Nota detectada</small>
+            <strong class="d-block fs-4" id="detected">—</strong>
+          </div>
+          <div class="col">
+            <small class="text-body-secondary">Frecuencia</small>
+            <strong class="d-block fs-4" id="freq">—</strong>
+          </div>
+          <div class="col">
+            <small class="text-body-secondary">Desvío</small>
+            <strong class="d-block fs-4" id="cents">—</strong>
+          </div>
+        </div>
+
+        <div class="tuner-meter">
+          <div class="tolerance-band" id="band"></div>
+          <div class="tuner-needle" id="needle"></div>
+        </div>
+        <div class="d-flex justify-content-between text-body-secondary small">
+          <span>−50</span>
+          <span>0 cents</span>
+          <span>+50</span>
+        </div>
+
+        <p class="text-body-secondary small mt-3">
+          Toca una sola cuerda. Apaga el sonido antes del siguiente desafío.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-success flex-fill" id="hint" type="button">
+            Ver solución
+          </button>
+          <button class="btn btn-outline-secondary flex-fill" id="skip" type="button">
+            Saltar
+          </button>
+          <button class="btn btn-outline-secondary flex-fill" id="repeat" type="button">
+            Repetir voz
+          </button>
+        </div>
+        <div class="d-none small mt-3" id="answer"></div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm text-center mb-3">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col">
+            <small class="text-body-secondary">Aciertos</small>
+            <strong class="d-block fs-3" id="correct">0</strong>
+          </div>
+          <div class="col">
+            <small class="text-body-secondary">Intentos fallidos</small>
+            <strong class="d-block fs-3" id="wrong">0</strong>
+          </div>
+          <div class="col">
+            <small class="text-body-secondary">Omitidas</small>
+            <strong class="d-block fs-3" id="skipped">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm mb-3">
+      <div class="card-body p-4">
+        <h2 class="h5 card-title mb-3">Diapasón · trastes 0–12</h2>
+        <div class="table-responsive">
+          <div class="fretboard" id="fret"></div>
+        </div>
+        <p class="text-body-secondary small mt-3">
+          La solución aparece solo cuando la solicitas. El traste 0 es la cuerda al aire.
+        </p>
+        <button class="btn btn-outline-danger w-100" id="reset" type="button">
+          Reiniciar estadísticas
+        </button>
+      </div>
+    </section>
+
+    <section class="accordion shadow-sm" id="aboutAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#aboutContent"
+            aria-expanded="false"
+            aria-controls="aboutContent"
+          >
+            Cómo funciona y limitaciones
+          </button>
+        </h2>
+        <div
+          class="accordion-collapse collapse"
+          id="aboutContent"
+          data-bs-parent="#aboutAccordion"
+        >
+          <div class="accordion-body small">
+            Detector monofónico basado en YIN. Compara frecuencia fundamental con la nota
+            y octava esperadas (A4 = 440 Hz). La tolerancia es relativa a la frecuencia
+            teórica. En modo cualquier cuerda admite cualquier octava disponible en los
+            trastes 0–12. No puede distinguir posiciones que suenan a idéntica frecuencia.
+            La voz es opcional; el detector se pausa mientras habla. Evita acordes, ruido
+            de fondo y distorsión intensa. Para una interfaz USB utiliza la entrada de
+            instrumento (Hi-Z), señal limpia y selecciona el canal conectado. El navegador
+            solo puede acceder a entradas expuestas por el sistema operativo; no controla
+            directamente ASIO. La aplicación no reproduce la señal de entrada, para evitar
+            realimentación.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
