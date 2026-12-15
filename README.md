@@ -13,7 +13,6 @@ Todo el procesamiento de audio se realiza localmente en el navegador. La aplicac
 - Selección de entrada de audio, canal y sensibilidad.
 - Tolerancia ajustable entre 10 y 40 cents.
 - Medidor de nivel de entrada y aviso de saturación.
-- Instrucciones habladas opcionales mediante la síntesis de voz del navegador.
 - Visualización de las soluciones en los trastes 0 al 12.
 - Contadores de aciertos, intentos fallidos y ejercicios omitidos.
 - Interfaz responsive construida con Bootstrap 5.
@@ -67,7 +66,6 @@ La aplicación utiliza las siguientes APIs del navegador:
 
 - Web Audio API.
 - MediaDevices y `getUserMedia`.
-- Speech Synthesis para las instrucciones habladas.
 
 Se recomienda utilizar una versión reciente de Chrome, Edge o Firefox. Los nombres de las entradas de audio pueden permanecer ocultos hasta que el usuario conceda permiso al navegador.
 

@@ -59,14 +59,6 @@
             </select>
           </div>
 
-          <div class="col-12 col-sm-6">
-            <label class="form-label" for="voice">Instrucciones habladas</label>
-            <select class="form-select" id="voice">
-              <option value="off">Desactivadas</option>
-              <option value="on">Activadas</option>
-            </select>
-          </div>
-
           <div class="col-12">
             <label class="form-label" for="device">Entrada de audio</label>
             <div class="input-group">
@@ -180,9 +172,6 @@
           <button class="btn btn-outline-secondary flex-fill" id="skip" type="button">
             Saltar
           </button>
-          <button class="btn btn-outline-secondary flex-fill" id="repeat" type="button">
-            Repetir voz
-          </button>
         </div>
         <div class="d-none small mt-3" id="answer"></div>
       </div>
@@ -246,9 +235,9 @@
             y octava esperadas (A4 = 440 Hz). La tolerancia es relativa a la frecuencia
             teórica. En modo cualquier cuerda admite cualquier octava disponible en los
             trastes 0–12. No puede distinguir posiciones que suenan a idéntica frecuencia.
-            La voz es opcional; el detector se pausa mientras habla. Evita acordes, ruido
-            de fondo y distorsión intensa. Para una interfaz USB utiliza la entrada de
-            instrumento (Hi-Z), señal limpia y selecciona el canal conectado. El navegador
+            Evita acordes, ruido de fondo y distorsión intensa. Para una interfaz USB
+            utiliza la entrada de instrumento (Hi-Z), señal limpia y selecciona el canal
+            conectado. El navegador
             solo puede acceder a entradas expuestas por el sistema operativo; no controla
             directamente ASIO. La aplicación no reproduce la señal de entrada, para evitar
             realimentación.
